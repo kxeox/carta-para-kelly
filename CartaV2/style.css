@@ -1,0 +1,291 @@
+/* --- ESTILOS BASE Y FONDO --- */
+body {
+    font-family: sans-serif;
+    text-align: center;
+    background-color: #fce4ec;
+    color: #4a4a4a;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- ESTILOS DE TARJETAS Y CONTENEDORES --- */
+.card, .card-menu, .card-no {
+    background-color: white;
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(233, 30, 99, 0.2); /* Sombra rosada */
+    max-width: 600px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+/* --- SECCIÓN INICIAL --- */
+.greeting {
+    font-size: 24px;
+    font-weight: bold;
+    color: #e91e63; /* Rosa Fuerte */
+    margin-bottom: 5px;
+}
+
+h1 {
+    color: #333;
+    font-size: 32px;
+    margin-top: 0;
+}
+
+/* --- SECCIÓN MENSAJE NO --- */
+.cry-emoji {
+    font-size: 50px;
+}
+.card-no h1 {
+    color: #e91e63;
+    .card-no {
+    max-width: 500px;
+}
+
+}
+
+/* --- ESTILO DE BOTONES GENERAL --- */
+.btn-main, .btn-return {
+    background-color: transparent;
+    border: 2px solid #e91e63;
+    color: #e91e63;
+    padding: 10px 30px;
+    margin: 10px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.btn-main:hover, .btn-return:hover {
+    background-color: #f06292; /* Rosa más suave */
+    color: white;
+    border-color: #f06292;
+}
+
+.btn-return {
+    margin-top: 40px;
+    border-radius: 8px; /* RETURN button cuadrado */
+    font-size: 18px;
+}
+
+/* --- ESTILO DEL MENÚ DE 4 OPCIONES (2x2) --- */
+#menu-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.menu-btn {
+    width: 200px; 
+    height: 200px;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+ 
+}
+
+/* Colores de los botones del menú (como en el video) */
+.btn-memories { background-color: #e91e63; } /* Rosa */
+.btn-flowers { background-color: #f44336; } /* Rojo */
+.btn-video { background-color: #9c27b0; } /* Morado */
+.btn-letter { background-color: #2196f3; } /* Azul */
+
+
+/* --- SECCIÓN DE CONTENIDO (Polaroid, Video, Carta) --- */
+
+.content-title {
+    color: #e91e63;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+/* -- ESTILO POLAROID (Recuerdos) -- */
+.muro-polaroid {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 30px; 
+    padding: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.polaroid {
+    background: white;
+    padding: 10px 10px 35px 10px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); 
+    transform: rotate(var(--rotation)); /* Rotación desordenada */
+    transition: transform 0.2s, z-index 0.2s; 
+    max-width: 150px; 
+    border: 1px solid #eee; 
+    position: relative; 
+    cursor: pointer; 
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.2); 
+    z-index: 10; 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.polaroid img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    border: none;
+}
+
+.polaroid span {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #333;
+    font-family: cursive;
+}
+
+/* -- MODAL DE IMAGEN AMPLIADA -- */
+.hidden-modal {
+    display: none;
+}
+
+.visible-modal {
+    display: flex;
+    position: fixed; 
+    z-index: 9999; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.9);
+    align-items: center;
+    justify-content: center;
+}
+
+#imagen-ampliada {
+    max-width: 90% !important;
+    max-height: 90vh !important;
+    display: block;
+    border: 5px solid white;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #f1f1f1;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+/* -- OTROS CONTENIDOS -- */
+.video-container iframe {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.secret-message {
+    color: #e91e63;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+/* --- FLORES CENTRALES CON MENSAJES --- */
+
+.flower-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.flower-image {
+    width: 250px;
+    max-width: 80%;
+}
+
+.messages {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 200px;
+}
+
+.messages p {
+    background: white;
+    padding: 12px 15px;
+    border-radius: 15px;
+    font-size: 14px;
+    box-shadow: 0 5px 15px rgba(233, 30, 99, 0.2);
+    color: #e91e63;
+}
+
+/* En celular se pone uno abajo del otro */
+@media (max-width: 768px) {
+    .flower-layout {
+        flex-direction: column;
+    }
+}
+#seccion-opciones {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* centra horizontalmente */
+}
+#seccion-inicial {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;     /* centro vertical */
+    justify-content: center; /* centro horizontal */
+}
+.letter-text {
+    text-align: center;
+    line-height: 1.7;
+    font-size: 16px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+/* Imagen del gatito en NO THANKS */
+.btn-icon-large {
+    max-width: 100%;   /* Nunca más grande que la tarjeta */
+    height: auto;      /* Mantiene la proporción */
+    max-height: 250px; /* Altura máxima (ajustable) */
+    margin-bottom: 20px;
+}

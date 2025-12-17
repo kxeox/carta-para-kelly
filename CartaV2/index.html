@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Kelly de Kevin </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <audio id="musicaFondo" loop>
+    <source src="Auido/Cancion.mp3" type="audio/mpeg">
+</audio>
+    <div id="seccion-inicial">
+        <div class="card-menu" id="card-menu">
+
+            <p class="greeting">Holaaa Kelly c:</p>
+            <h1>Quieres leer esta carta? </h1>
+            <button onclick="mostrarSeccionOpciones()" class="btn-main">Si, por favor</button>
+            <button onclick="mostrarMensajeNo()" class="btn-main">NO</button>
+        </div>
+    </div>
+
+    <div id="seccion-opciones" class="hidden">
+        <div class="card-menu">
+            <h2>ESTO ES PARA TI c:!</h2>
+            <p>Espero que te guste ❤️</p>
+            
+            <div id="menu-opciones">
+                <button onclick="mostrarContenido('recuerdos')" class="menu-btn btn-memories">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2821/2821971.png" alt="Memories Icon" class="btn-icon">
+                    <span>Recuerdos</span>
+                </button>
+                
+                <button onclick="mostrarContenido('flores')" class="menu-btn btn-flowers">
+                    <img src="https://cdn-icons-png.flaticon.com/512/5533/5533763.png" alt="Flowers Icon" class="btn-icon">
+                    <span>Flores</span>
+                </button>
+                
+                <button onclick="mostrarContenido('video')" class="menu-btn btn-video">
+                    <img src="https://cdn-icons-png.freepik.com/256/4798/4798293.png?semt=ais_white_label" alt="Video Icon" class="btn-icon">
+                    <span>Cosas que no dije</span>
+                </button>
+                
+                <button onclick="mostrarContenido('carta')" class="menu-btn btn-letter">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3010/3010825.png" alt="Letter Icon" class="btn-icon">
+                    <span>Para cuando necesites de mi</span>
+                </button>
+            </div>
+            </div>
+        
+        <div id="recuerdos" class="contenido-opcion hidden">
+            <h2 class="content-title">Nuestra Historia</h2>
+            <div class="muro-polaroid">
+                <div class="polaroid" style="--rotation: -10deg;" onclick="abrirModal(this)">
+                    <img src="imagenes/1.jpg.JPG" alt="Recuerdo 1">
+                    <span>Nustra historia</span>
+                </div>
+                <div class="polaroid" style="--rotation: 5deg;" onclick="abrirModal(this)">
+                    <img src="Imagenes/2.jpg.JPG" alt="Recuerdo 2">
+                    <span>Esta</span>
+                </div>
+                <div class="polaroid" style="--rotation: 15deg;" onclick="abrirModal(this)">
+                    <img src="Imagenes/3.jpg.JPG" alt="Recuerdo 3">
+                    <span>En cada </span>
+                </div>
+                <div class="polaroid" style="--rotation: -7deg;" onclick="abrirModal(this)">
+                    <img src="Imagenes/4.JPG" alt="Recuerdo 4">
+                    <span>Uno</span>
+                </div>
+                <div class="polaroid" style="--rotation: 3deg;" onclick="abrirModal(this)">
+                    <img src="Imagenes/5.JPG" alt="Recuerdo 5">
+                    <span>De </span>
+                </div>
+                <div class="polaroid" style="--rotation: -18deg;" onclick="abrirModal(this)">
+                    <img src="Imagenes/6.JPG" alt="Recuerdo 6">
+                    <span>Estos </span>
+                </div>
+                <div class="polaroid" style="--rotation: 12deg;" onclick="abrirModal(this)">
+                    <img src="Imagenes/7.JPG" alt="Recuerdo 7">
+                    <span>Lugares</span>
+                </div>
+                <div class="polaroid" style="--rotation: -4deg;" onclick="abrirModal(this)">
+                    <img src="Imagenes/8.png" alt="Recuerdo 8">
+                    <span>c.:</span>
+                </div>
+                </div>
+            <button onclick="mostrarMenuOpciones()" class="btn-return">Regresar</button>
+        </div>
+
+        <div id="flores" class="contenido-opcion hidden">
+            <h2 class="content-title"> Para la mas linda 💖 </h2>
+  <div class="flower-layout">
+
+    <!-- Mensajes izquierda -->
+    <div class="messages left">
+        <p>🌸 Si alguna vez dudad, recuerda quue fuiste muy amada</p>
+        <p>💖 Nunca dejes de sonreir </p>
+        <p>✨ Gracias por existir</p>
+    </div>
+
+    <!-- Flor central -->
+    <img src="https://img.freepik.com/vector-premium/concepto-vectorial-ramo-flores_1136916-1256.jpg?w=360" alt="Tulips" class="flower-image">
+
+    <!-- Mensajes derecha -->
+    <div class="messages right">
+        <p>🌷 Sigue brillando, incluso en mis recuerdos</p>
+        <p>💌 Te llevo conmigo, sin ruido, sin reproches</p>
+        <p>🌈 Algunas historias no terminan, solo se guardan con cariño</p>
+    </div>
+
+</div>
+
+            <button onclick="mostrarMenuOpciones()" class="btn-return">Regresar</button>
+        </div>
+        
+        <div id="video" class="contenido-opcion hidden">
+            <h2 class="content-title">Un poquito de lo que no dije</h2>
+            <div class="video-container">
+               <video id="videoEspecial" width="560" controls>
+    <source src="Video/Video ‐ Hecho con Clipchamp.mp4" type="video/mp4">
+    Tu navegador no soporta video.
+</video>
+
+                <p class="secret-message">Si se me salio una lagrimita :.]</p>
+            </div>
+            <button onclick="mostrarMenuOpciones()" class="btn-return">Regresar</button>
+        </div>
+
+        <div id="carta" class="contenido-opcion hidden">
+            <h2 class="content-title">PARA MI COAZÓN DE MELON</h2>
+            <p class="letter-text">
+    Kelly<br><br>
+
+    Si alguna vez lees esta carta en un momento difícil, quiero que la leas con calma,
+    como si fuera un abrazo silencioso c:.<br><br>
+
+    Quiero recordarte algo importante, eres más fuerte de lo que crees.
+    Aun cuando dudes, aun cuando sientas que no puedes más, dentro de ti existe una luz
+    que nunca se ha apagado. Yo la vi, la sentí y por eso siempre creí en ti.<br><br>
+
+    La vida no siempre es amable, y habrá días en los que todo pese demasiado.
+    En esos momentos, por favor, jamas te rindas.
+    Descansa si lo necesitas, llora si hace falta, pero sigue adelante.
+    Siempre te mencione que cada paso que das, incluso los más pequeños, también cuentan como logros.<br><br>
+
+    Tal vez hoy el camino no se ve claro, pero eso no significa que estés perdida.
+    Significa que estás aprendiendo.
+    Confía en ti, en tu proceso y en todo lo que eres capaz de lograr.
+    Tienes un corazón valiente y unos sentimientos hermosos que el mundo necesita.<br><br>
+
+    Si alguna vez dudas de tu valor, recuerda siepre que tu fuiste y eres alguien capaz de amar profundamente,
+    de cuidar, de iluminar espacios sin siquiera intentarlo.
+    Eso no se pierde, eso vive en ti.<br><br>
+
+    Yo ya no caminaré a tu lado, pero eso no significa que estés sola.
+    Llévate de mí la certeza de que alguien creyó en ti incluso en tus días más grises.
+    Que alguien vio tu potencial cuando tú no podías verlo.<br><br>
+
+    Sigue soñando, sigue intentando, sigue eligiéndote.
+    La persona en la que te estás convirtiendo merece llegar lejos.
+    Y cuando sientas que no puedes más, vuelve a estas palabras
+    y recuérdate que rendirse nunca fue una opción para alguien como tú.<br><br>
+
+    Te deseo una vida llena de paz, de amor sincero y de momentos que te hagan sonreír sin esfuerzo.
+    Que encuentres razones para quedarte, para avanzar y para creer. <br><br> 
+
+    Te quiero mucho, Kelly. Siempre lo haré.<br><br> 
+</p>
+</p>
+            </div>
+            <button onclick="mostrarMenuOpciones()" class="btn-return">Regresar</button>
+        </div>
+    </div>
+
+    <div id="seccion-mensaje-no" class="hidden">
+        <div class="card-no">
+            <img src="https://i.redd.it/dtmdh6nbxsx81.png" alt="Memories Icon" class="btn-icon-large">
+            <h1>TE PROMETO QUE TE VA A GUSTAR :c</h1>
+            <button onclick="intentarDeNuevo()" class="btn-main">Intentar de Nuevo</button>
+        </div>
+    </div>
+
+    <div id="modal-foto" class="hidden-modal">
+        <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+        <img id="imagen-ampliada" src="" alt="Foto Ampliada">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
